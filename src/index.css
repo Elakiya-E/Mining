@@ -1,0 +1,173 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap');
+
+/* ============================================================
+   DESIGN SYSTEM — Mining 4.0 Industrial Dark Theme
+   All colors are HSL.
+   ============================================================ */
+
+@layer base {
+  :root {
+    /* Core surfaces */
+    --background: 220 22% 7%;
+    --foreground: 45 20% 92%;
+
+    --card: 220 20% 10%;
+    --card-foreground: 45 20% 92%;
+
+    --popover: 220 20% 10%;
+    --popover-foreground: 45 20% 92%;
+
+    /* Brand: Gold/Amber */
+    --primary: 38 88% 52%;
+    --primary-foreground: 220 22% 7%;
+
+    /* Secondary: Cyan/Teal */
+    --secondary: 196 80% 45%;
+    --secondary-foreground: 220 22% 7%;
+
+    --muted: 220 18% 14%;
+    --muted-foreground: 220 10% 55%;
+
+    --accent: 38 88% 52%;
+    --accent-foreground: 220 22% 7%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 45 20% 92%;
+
+    --border: 220 18% 18%;
+    --input: 220 18% 14%;
+    --ring: 38 88% 52%;
+
+    --radius: 0.25rem;
+
+    /* Custom tokens */
+    --gold: 38 88% 52%;
+    --gold-light: 42 95% 68%;
+    --gold-dark: 34 80% 38%;
+    --cyan: 196 80% 45%;
+    --cyan-light: 196 90% 62%;
+    --surface-1: 220 22% 7%;
+    --surface-2: 220 20% 10%;
+    --surface-3: 220 18% 14%;
+    --surface-4: 220 16% 18%;
+
+    /* Gradients */
+    --gradient-gold: linear-gradient(135deg, hsl(38 88% 52%), hsl(34 80% 38%));
+    --gradient-hero: linear-gradient(180deg, hsl(220 22% 7% / 0.3) 0%, hsl(220 22% 7% / 0.75) 50%, hsl(220 22% 7%) 100%);
+    --gradient-card: linear-gradient(135deg, hsl(220 20% 11%), hsl(220 20% 9%));
+    --gradient-cyan: linear-gradient(135deg, hsl(196 80% 45%), hsl(196 70% 32%));
+    --gradient-section: linear-gradient(180deg, hsl(220 22% 7%), hsl(220 20% 9%));
+
+    /* Shadows */
+    --shadow-gold: 0 0 30px hsl(38 88% 52% / 0.25);
+    --shadow-cyan: 0 0 20px hsl(196 80% 45% / 0.2);
+    --shadow-card: 0 8px 32px hsl(220 22% 3% / 0.6);
+    --shadow-glow: 0 0 60px hsl(38 88% 52% / 0.15);
+
+    --sidebar-background: 220 22% 7%;
+    --sidebar-foreground: 45 20% 92%;
+    --sidebar-primary: 38 88% 52%;
+    --sidebar-primary-foreground: 220 22% 7%;
+    --sidebar-accent: 220 18% 14%;
+    --sidebar-accent-foreground: 45 20% 92%;
+    --sidebar-border: 220 18% 18%;
+    --sidebar-ring: 38 88% 52%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', sans-serif;
+    font-weight: 300;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+}
+
+@layer components {
+
+  /* Section label chip */
+  .section-label {
+    @apply inline-flex items-center gap-2 text-xs font-semibold tracking-widest uppercase;
+    font-family: 'Rajdhani', sans-serif;
+    color: hsl(var(--gold));
+  }
+
+  .section-label::before {
+    content: '';
+    display: inline-block;
+    width: 24px;
+    height: 2px;
+    background: hsl(var(--gold));
+  }
+
+  /* Gold accent line */
+  .accent-line {
+    width: 48px;
+    height: 3px;
+    background: var(--gradient-gold);
+    border-radius: 2px;
+  }
+
+  /* Card surface */
+  .card-surface {
+    background: var(--gradient-card);
+    border: 1px solid hsl(var(--border));
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-card);
+  }
+
+  /* Glow border on hover */
+  .card-glow:hover {
+    border-color: hsl(var(--gold) / 0.4);
+    box-shadow: var(--shadow-gold);
+    transition: all 0.3s ease;
+  }
+
+  /* Stat counter chip */
+  .stat-chip {
+    background: hsl(var(--surface-3));
+    border: 1px solid hsl(var(--border));
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(var(--surface-1));
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--gold) / 0.4);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--gold) / 0.7);
+}
